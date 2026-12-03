@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Dr. Moyses Oliveira · Dermatologista</title>
+  <meta name="description" content="Dr. Moyses Oliveira – Dermatologia Clínica e Estética. Atendimento em 6 cidades da Bahia. Escolha a clínica mais perto de você e agende sua consulta." />
+  <meta name="theme-color" content="#0E2A36" />
+
+  <!-- Open Graph (prévia ao compartilhar o link) -->
+  <meta property="og:title" content="Dr. Moyses Oliveira · Dermatologista" />
+  <meta property="og:description" content="Dermatologia Clínica e Estética. Atendimento em 6 cidades da Bahia." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="foto-hero.webp" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <script>
+    document.documentElement.classList.add('js');
+    // Abertura com a logo (desligada para quem prefere menos movimento)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
+  </script>
+
+  <!-- Fontes: Fraunces (títulos) · Plus Jakarta Sans (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind via CDN + paleta da marca (azul petróleo, inspirado no taplink dele) -->
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ice:    '#EEF3F4', // fundo principal (gelo)
+            paper:  '#F7FAFA', // cards claros
+            mist:   '#DCE7EA', // faixas de destaque
+            line:   '#C9D8DC', // bordas sutis
+            petrol: '#0E2A36', // blocos escuros (Quem sou eu, footer)
+            deep:   '#0A1F28', // ainda mais escuro
+            teal:   '#1F5A6E', // azul petróleo médio (botões)
+            ink:    '#0F2129', // texto principal
+            muted:  '#55707A', // texto secundário
+            aqua:   '#7FB7C4', // destaque claro (sobre fundo escuro)
+            aquaDk: '#2D7488', // destaque legível sobre fundo claro
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans:  ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: #DCE7EA;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (max-width: 500px) { body { background: #EEF3F4; } }
+    .font-serif { font-variant-numeric: lining-nums; }
+
+    /* ---------- Fade-up ao entrar na tela ---------- */
+    .js .reveal { opacity: 0; transform: translateY(16px); }
+    .js .reveal.is-in {
+      opacity: 1; transform: none;
+      transition: opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1);
+      transition-delay: calc(var(--d, 0) * 80ms);
+    }
+
+    .press { transition: transform .2s ease, box-shadow .3s ease, background-color .3s ease, border-color .3s ease, color .3s ease; }
+    .press:active { transform: scale(.98); }
+
+    /* ---------- Cards de ação (azul petróleo com textura) ---------- */
+    .action-card {
+      background-color: #0E2A36;
+      background-image:
+        linear-gradient(100deg, rgba(10,31,40,.97) 0%, rgba(14,42,54,.88) 45%, rgba(14,42,54,.4) 100%),
+        var(--photo, linear-gradient(135deg, var(--tone-a, #12394A), var(--tone-b, #3F8296)));
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 14px 30px -18px rgba(10,31,40,.75);
+    }
+    /* "bokeh" sutil, lembrando o fundo do taplink dele */
+    .action-card::after {
+      content: ""; position: absolute; inset: 0 0 0 45%;
+      background:
+        radial-gradient(70px 70px at 78% 22%, rgba(238,243,244,.14), transparent 70%),
+        radial-gradient(40px 40px at 92% 75%, rgba(238,243,244,.10), transparent 70%),
+        radial-gradient(26px 26px at 60% 85%, rgba(238,243,244,.08), transparent 70%);
+      pointer-events: none;
+    }
+    .action-card:hover .arrow { background: rgba(238,243,244,.14); transform: translateX(2px); }
+    .arrow { transition: transform .3s ease, background-color .3s ease; }
+
+    /* Fundo do topo: degradê petróleo + bolhas de luz (bokeh) */
+    .hero-bg {
+      background:
+        radial-gradient(160px 160px at 12% 18%, rgba(127,183,196,.18), transparent 70%),
+        radial-gradient(90px 90px at 30% 62%, rgba(127,183,196,.12), transparent 70%),
+        radial-gradient(220px 220px at 88% 30%, rgba(127,183,196,.16), transparent 70%),
+        radial-gradient(60px 60px at 70% 80%, rgba(238,243,244,.10), transparent 70%),
+        linear-gradient(180deg, #123746 0%, #0E2A36 55%, #0A1F28 100%);
+    }
+
+    /* Foto do topo: some suavemente na base */
+    .hero-photo {
+      -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.35) 22%, #000 55%);
+              mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.35) 22%, #000 55%);
+    }
+
+    /* Foto recortada: some suavemente pela esquerda (esconde o corte da cadeira) */
+    .hero-img {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 14%, #000 32%);
+              mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 14%, #000 32%);
+    }
+
+    /* ---------- Acordeão ---------- */
+    .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.22,.61,.36,1); }
+    .acc-panel > div { overflow: hidden; }
+    .acc-item[data-open="true"] .acc-panel { grid-template-rows: 1fr; }
+    .acc-icon { transition: transform .35s ease; }
+    .acc-item[data-open="true"] .acc-icon { transform: rotate(45deg); }
+
+    /* Chips de cidade: rolagem lateral sem barra */
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .chip[aria-pressed="true"] { background: #0E2A36; color: #EEF3F4; border-color: #0E2A36; }
+
+    #onde-atendo, #especialidades { scroll-margin-top: 16px; }
+
+    /* =========================================================
+       VERSÃO DESKTOP (a partir de 1024px)
+       ========================================================= */
+    @media (min-width: 1024px) {
+      body { background: #EEF3F4; }
+      header .hero-logo { left: max(48px, calc((100% - 1120px) / 2)); }
+      header .hero-icons { right: max(48px, calc((100% - 1120px) / 2)); }
+      header .hero-deco { right: max(-40px, calc((100% - 1120px) / 2 - 90px)); top: 40px; }
+      main .lg-wrap {
+        padding-left:  max(48px, calc((100% - 1120px) / 2));
+        padding-right: max(48px, calc((100% - 1120px) / 2));
+      }
+      header .hero-photo {
+        width: 500px;
+        right: max(24px, calc((100% - 1120px) / 2));
+      }
+    }
+
+    /* ---------- Abertura: logo no centro → vai para o canto ---------- */
+    #intro { display: none; }
+    .intro #intro {
+      display: block; position: fixed; inset: 0; z-index: 100;
+      background:
+        radial-gradient(260px 260px at 50% 45%, rgba(127,183,196,.16), transparent 70%),
+        linear-gradient(180deg, #123746 0%, #0E2A36 55%, #0A1F28 100%);
+    }
+    #intro-logo { display: none; }
+    .intro #intro-logo { display: block; position: fixed; z-index: 101; opacity: 0; will-change: left, top, width, opacity; }
+    .intro body { overflow: hidden; }
+    .intro .hero-logo { opacity: 0 !important; transition: none !important; }
+
+
+      html { scroll-behavior: auto; }
+      .js .reveal, .js .reveal.is-in { opacity: 1; transform: none; transition: none; }
+      .acc-panel, .acc-icon, .press, .arrow { transition: none; }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-ink">
+  <!-- Abertura: a logo aparece no centro e vai para o canto superior esquerdo -->
+  <div id="intro" aria-hidden="true"></div>
+  <img id="intro-logo" src="logo.webp" alt="" aria-hidden="true" />
+
+  <main class="relative mx-auto w-full max-w-[460px] overflow-hidden bg-ice sm:my-10 sm:rounded-[32px] sm:shadow-[0_30px_70px_-30px_rgba(10,31,40,.45)] lg:my-0 lg:max-w-none lg:rounded-none lg:shadow-none">
+
+    <!-- =====================================================
+         1. TOPO (HERO)
+         ===================================================== -->
+    <header class="hero-bg relative h-[540px] overflow-hidden text-ice lg:h-[720px]">
+
+      <!-- Brilho suave atrás da foto -->
+      <div class="hero-deco pointer-events-none absolute -right-[24%] top-[90px] h-[400px] w-[105%] rounded-full bg-[radial-gradient(closest-side,rgba(127,183,196,.32),rgba(127,183,196,.10)_55%,transparent)] lg:h-[640px] lg:w-[640px]" aria-hidden="true"></div>
+
+      <!-- FOTO DO TOPO: coloque "foto-hero.webp" nesta pasta (de preferência recortada, sem fundo).
+           Enquanto não existir, aparece o monograma "MO". -->
+      <div class="hero-photo absolute -right-[4%] top-[100px] h-[380px] w-[74%] lg:right-0 lg:top-0 lg:h-full lg:w-[62%]">
+        <img src="foto-hero.webp" alt="Dr. Moyses Oliveira"
+             fetchpriority="high"
+             class="hero-img absolute inset-x-0 bottom-0 top-2 h-[calc(100%-.5rem)] w-full object-contain object-bottom lg:top-6 lg:h-[calc(100%-1.5rem)]"
+             onerror="this.remove()" />
+      </div>
+
+      <!-- LOGO COMPLETA: arquivo "logo.webp" (também usada no rodapé) -->
+      <img src="logo.webp" alt="Logo Dr. Moyses Oliveira · Dermatologia"
+           width="900" height="411"
+           class="hero-logo reveal absolute left-6 top-7 z-10 h-auto w-[132px] opacity-95 lg:top-10 lg:w-[200px]"
+           style="--d:0" />
+
+      <!-- Atalhos no canto superior direito -->
+      <div class="hero-icons reveal absolute right-5 top-8 z-20 flex gap-2 lg:top-12" style="--d:0">
+        <a data-ig href="#" target="_blank" rel="noopener" aria-label="Instagram"
+             class="press flex h-9 w-9 items-center justify-center rounded-full border border-ice/25 bg-ice/5 hover:border-aqua hover:text-aqua">
+            <svg class="h-[17px] w-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+          </a>
+      </div>
+
+      <div class="lg-wrap relative z-10 flex h-full flex-col justify-end px-6 pb-9 lg:justify-center lg:pb-0 lg:pt-36">
+        <h1 class="reveal font-serif text-[50px] font-medium leading-[.95] tracking-[-.02em] lg:text-[100px]" style="--d:1">
+          <span class="font-serif text-[24px] italic text-aqua lg:text-[34px]">Dr.</span><br />
+          Moyses<br />Oliveira
+        </h1>
+
+        <span class="reveal my-4 block h-px w-14 bg-aqua/60 lg:my-7 lg:w-20" style="--d:2"></span>
+
+        <p class="reveal max-w-[270px] text-[13.5px] leading-relaxed text-ice/75 lg:max-w-[440px] lg:text-[17px]" style="--d:3">
+          Cuido da saúde da sua pele com <strong class="font-semibold text-ice">ética e segurança</strong>.
+          Dermatologia Clínica e Estética.
+        </p>
+
+        <p class="reveal mt-3 text-[11px] font-medium tracking-wide text-ice/55 lg:text-[13px]" style="--d:3" data-registro></p>
+
+      </div>
+    </header>
+
+    <!-- =====================================================
+         2. CARDS DE AÇÃO
+         ===================================================== -->
+    <nav class="lg-wrap -mt-2 space-y-3 px-5 pb-4 pt-5 lg:grid lg:grid-cols-3 lg:gap-5 lg:space-y-0 lg:pb-6 lg:pt-10" aria-label="Ações principais">
+
+      <a href="#onde-atendo"
+         class="action-card reveal press group relative flex items-center gap-4 overflow-hidden rounded-2xl px-4 py-[18px] text-ice lg:px-6 lg:py-7"
+         style="--d:0; --tone-a:#12394A; --tone-b:#4A8EA2">
+        <span class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ice text-petrol">
+          <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+        </span>
+        <span class="relative z-10 flex-1">
+          <span class="block font-serif text-[20px] font-medium leading-[1.1] lg:text-[24px]">Agendar Consulta</span>
+          <span class="mt-1 block text-[11.5px] leading-snug text-ice/70 lg:text-[13px]">Escolha a clínica mais perto de você</span>
+        </span>
+        <span class="arrow relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ice/40">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a href="#onde-atendo"
+         class="action-card reveal press group relative flex items-center gap-4 overflow-hidden rounded-2xl px-4 py-[18px] text-ice lg:px-6 lg:py-7"
+         style="--d:1; --tone-a:#0E2A36; --tone-b:#2D7488">
+        <span class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ice text-petrol">
+          <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        </span>
+        <span class="relative z-10 flex-1">
+          <span class="block font-serif text-[20px] font-medium leading-[1.1] lg:text-[24px]">Onde Atendo</span>
+          <span class="mt-1 block text-[11.5px] leading-snug text-ice/70 lg:text-[13px]" data-cidades-resumo>Clínicas em várias cidades da Bahia</span>
+        </span>
+        <span class="arrow relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ice/40">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a href="#especialidades"
+         class="action-card reveal press group relative flex items-center gap-4 overflow-hidden rounded-2xl px-4 py-[18px] text-ice lg:px-6 lg:py-7"
+         style="--d:2; --tone-a:#12394A; --tone-b:#5E9AAA">
+        <span class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ice text-petrol">
+          <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5M8 10.5h5M10.5 8v5"/></svg>
+        </span>
+        <span class="relative z-10 flex-1">
+          <span class="block font-serif text-[20px] font-medium leading-[1.1] lg:text-[24px]">Especialidades</span>
+          <span class="mt-1 block text-[11.5px] leading-snug text-ice/70 lg:text-[13px]">Dermatologia Clínica e Estética</span>
+        </span>
+        <span class="arrow relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ice/40">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </nav>
+
+    <!-- =====================================================
+         3. ONDE ATENDO (várias clínicas)
+         ===================================================== -->
+    <section id="onde-atendo" class="lg-wrap px-5 pb-14 pt-12 lg:pb-24 lg:pt-24" aria-labelledby="loc-title">
+      <div class="reveal mb-6 text-center lg:mb-10">
+        <p class="text-[10.5px] font-semibold uppercase tracking-[.3em] text-aquaDk">Agende na sua cidade</p>
+        <h2 id="loc-title" class="mt-2 font-serif text-[40px] font-medium italic leading-none tracking-[-.01em] text-ink lg:text-[64px]">Onde atendo</h2>
+        <p class="mx-auto mt-3 max-w-[300px] text-[13px] leading-relaxed text-muted lg:max-w-md lg:text-[15px]">
+          Escolha a clínica mais perto de você e fale direto com a recepção para marcar sua consulta.
+        </p>
+      </div>
+
+      <!-- Filtro por cidade (gerado pelo JS) -->
+      <div id="city-chips" class="no-scrollbar reveal -mx-5 mb-5 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:mb-8 lg:flex-wrap lg:justify-center lg:px-0" role="group" aria-label="Filtrar por cidade"></div>
+
+      <!-- Cards das clínicas (gerados pelo JS a partir de CLINICAS) -->
+      <ul id="clinics" class="space-y-3 lg:grid lg:grid-cols-3 lg:gap-5 lg:space-y-0"></ul>
+    </section>
+
+    <!-- =====================================================
+         4. ESPECIALIDADES
+         ===================================================== -->
+    <section id="especialidades" class="lg-wrap bg-mist/60 px-5 pb-14 pt-12 lg:pb-24 lg:pt-24" aria-labelledby="esp-title">
+      <div class="reveal mb-7 text-center lg:mb-12">
+        <h2 id="esp-title" class="font-serif text-[40px] font-medium italic leading-none tracking-[-.01em] text-ink lg:text-[64px]">Especialidades</h2>
+      </div>
+      <ul id="procedures" class="space-y-3 lg:grid lg:grid-cols-3 lg:gap-5 lg:space-y-0"></ul>
+    </section>
+
+    <!-- =====================================================
+         5. QUEM SOU EU
+         ===================================================== -->
+    <section class="lg-wrap px-5 pb-14 pt-12 lg:grid lg:grid-cols-2 lg:pb-28 lg:pt-24" aria-labelledby="about-title">
+      <!-- FOTO "SOBRE": coloque "foto-sobre.webp" nesta pasta -->
+      <div class="reveal relative h-[400px] overflow-hidden rounded-t-3xl bg-gradient-to-b from-[#D3E2E6] to-[#B7CDD3] lg:h-[580px] lg:rounded-3xl lg:rounded-r-none">
+        <div class="absolute left-1/2 top-[10%] h-[80%] w-[105%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(45,116,136,.45),rgba(45,116,136,.16)_60%,transparent)]" aria-hidden="true"></div>
+        <img src="foto-sobre.webp" alt="Dr. Moyses Oliveira"
+             loading="lazy"
+             class="absolute inset-x-[7%] bottom-[78px] h-[275px] w-[86%] object-contain object-bottom lg:inset-x-0 lg:bottom-0 lg:w-full lg:top-12 lg:h-[calc(100%-3rem)] lg:object-contain lg:object-bottom"
+             onerror="this.remove()" />
+      </div>
+
+      <div class="reveal relative z-10 -mt-24 rounded-3xl bg-petrol px-7 pb-8 pt-8 text-ice shadow-[0_20px_40px_-24px_rgba(10,31,40,.8)] lg:mt-0 lg:flex lg:flex-col lg:justify-center lg:rounded-l-none lg:px-16" style="--d:1">
+        <p class="text-[10.5px] font-semibold uppercase tracking-[.3em] text-aqua">Sobre</p>
+        <h2 id="about-title" class="mt-2 font-serif text-[36px] font-medium leading-none lg:text-[56px]">Quem sou eu</h2>
+        <!-- Bio do Dr. Moyses -->
+        <p class="mt-5 text-[13.5px] leading-[1.75] text-ice/80 lg:mt-7 lg:max-w-[440px] lg:text-[16.5px]">
+          Sou Moyses Oliveira, com mais de 20 anos de experiência na medicina e mais de uma década dedicada
+          à Dermatologia Clínica e Estética. Atendo em diversas cidades da Bahia levando cuidado especializado
+          para mais perto de cada pessoa. Acredito em uma medicina feita com escuta, simplicidade e respeito,
+          onde cada paciente é acolhido de forma única, com ética e total segurança.
+        </p>
+        <a href="#onde-atendo"
+           class="press mt-7 inline-flex items-center gap-2 self-start rounded-full border border-aqua/70 px-6 py-3 text-[13px] font-medium text-ice hover:bg-aqua/15 lg:mt-9 lg:px-8 lg:text-[14px]">
+          Agendar consulta
+        </a>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         6. DÚVIDAS
+         ===================================================== -->
+    <section class="lg-wrap bg-paper px-6 py-14 lg:py-24" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="reveal font-serif text-[40px] font-medium italic leading-none lg:mx-auto lg:max-w-3xl lg:text-center lg:text-[64px]">Dúvidas</h2>
+      <ul id="faq" class="reveal mt-6 border-t border-line lg:mx-auto lg:mt-12 lg:max-w-3xl" style="--d:1"></ul>
+    </section>
+
+    <!-- =====================================================
+         7. BARRA DE DESTAQUES
+         ===================================================== -->
+    <section class="lg-wrap reveal grid grid-cols-2 divide-x divide-line border-b border-line bg-mist px-2 py-9 text-center lg:py-16" aria-label="Destaques">
+      <div class="px-2">
+        <p class="font-serif text-[22px] font-medium leading-[1.05] text-ink lg:text-[34px]" data-cidades-num>6 cidades</p>
+        <p class="mt-2 text-[9.5px] font-semibold uppercase leading-snug tracking-[.12em] text-muted lg:mt-3 lg:text-[12px]">Atendimento na Bahia</p>
+      </div>
+      <div class="px-2">
+        <p class="font-serif text-[22px] font-medium leading-[1.05] text-ink lg:text-[34px]">Clínica<br class="lg:hidden" /> & Estética</p>
+        <p class="mt-2 text-[9.5px] font-semibold uppercase leading-snug tracking-[.12em] text-muted lg:mt-3 lg:text-[12px]">Dermatologia completa</p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         8. RODAPÉ
+         ===================================================== -->
+    <footer class="bg-petrol px-6 pb-9 pt-12 text-center text-ice lg:pb-12 lg:pt-20">
+      <p class="reveal mx-auto max-w-[290px] font-serif text-[26px] italic leading-tight text-ice/95 lg:max-w-none lg:text-[42px]">
+        Saúde da pele com ética e segurança.
+      </p>
+
+      <div class="reveal mt-7 flex justify-center gap-3" style="--d:1">
+        <a data-ig href="#" target="_blank" rel="noopener" aria-label="Instagram @drmoysesoliveira"
+           class="press flex h-11 w-11 items-center justify-center rounded-full border border-ice/30 hover:border-aqua hover:text-aqua">
+          <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+      <p class="mt-4 text-[12px] text-ice/60">@drmoysesoliveira</p>
+
+      <div class="mx-auto mt-8 h-px w-full bg-ice/15 lg:max-w-[1120px]"></div>
+
+      <!-- LOGO COMPLETA: arquivo "logo.webp" -->
+      <img src="logo.webp" alt="Dr. Moyses Oliveira · Dermatologia" width="900" height="411"
+           class="reveal mx-auto mb-5 mt-8 h-auto w-[210px] opacity-95 lg:w-[280px]" style="--d:1" />
+      <!-- Identificação exigida na publicidade médica (nome, CRM e RQE) -->
+      <p class="mt-1 text-[11px] tracking-wide text-ice/55" data-registro></p>
+      <p class="mt-4 text-[10.5px] tracking-wide text-ice/40">
+        © 2026 Dr. Moyses Oliveira • Todos os direitos reservados
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    /* =========================================================
+       CONFIGURAÇÃO — edite aqui
+       ========================================================= */
+    const CONFIG = {
+      instagram: 'https://www.instagram.com/drmoysesoliveira/',
+      crm: 'CRM-BA 17159',
+      rqe: '', // ← preencher com o RQE de Dermatologia (ex.: 'RQE 12345')
+      especialidade: 'Dermatologista',
+      // Mensagem enviada no WhatsApp ({clinica} e {cidade} são trocados automaticamente)
+      mensagem: 'Olá! Vim pelo site do Dr. Moyses Oliveira e gostaria de agendar uma consulta com ele na {clinica} ({cidade}).',
+    };
+
+    /* =========================================================
+       CLÍNICAS — uma entrada por local de atendimento
+       telefone: só dígitos com DDD (vira botão "Ligar")
+       whatsapp: DDI+DDD+número, só dígitos (vira botão "WhatsApp"; deixe '' se não tiver)
+                 também aceita um link pronto do WhatsApp (ex.: https://api.whatsapp.com/message/...)
+       maps:     link do Google Maps (se vazio, o botão busca o nome da clínica no Maps)
+       ========================================================= */
+    const CLINICAS = [
+      { nome: 'Clínica da Cidade',               cidade: 'Feira de Santana',      telefone: '7532250393',  whatsapp: '557532250393',  maps: '' },
+      { nome: 'CLIMIL – Medicina Especializada', cidade: 'Cruz das Almas',        telefone: '7536211360',  whatsapp: '5575998215542', maps: '' },
+      { nome: 'Clínica Biosphera',               cidade: 'Candeias',              telefone: '7536057150',  whatsapp: '5571992862928', maps: '' },
+      { nome: 'Clínica Médica da Praça',         cidade: 'Tucano',                telefone: '7532721995',          whatsapp: 'https://api.whatsapp.com/message/OPDMGQN3NBSKB1?autoload=1&app_absent=0',              maps: 'https://maps.app.goo.gl/AWH7bE5b8Dmcm7ju5' },
+      { nome: 'Clínica Médica Doutor Nei',       cidade: 'Capela do Alto Alegre', telefone: '75981735925', whatsapp: '5575981735925', maps: '' },
+      { nome: 'Clínica Bellavida',               cidade: 'Maragogipe',            telefone: '75998806292', whatsapp: '5575998806292', maps: 'https://maps.app.goo.gl/Z4GonLUbDRdd9dC66' },
+    ];
+
+    /* Especialidades — baseadas no Instagram dele (destaques "Remoção sinais!" e "Roacutan", posts sobre pintas e acne) */
+    const PROCEDURES = [
+      { name: 'Remoção de Sinais', tag: 'Rosto e corpo',
+        text: 'Retirada de sinais, pintas e pequenas lesões de pele, com avaliação de cada caso e técnica pensada para uma cicatriz discreta.' },
+      { name: 'Avaliação de Pintas', tag: 'Prevenção do câncer de pele',
+        text: 'Não é só uma pinta. Exame das pintas e sinais para identificar mudanças de cor, forma ou tamanho e diagnosticar cedo o que precisa de atenção.' },
+      { name: 'Tratamento de Acne', tag: 'Inclui isotretinoína (Roacutan)',
+        text: 'Tratamento da acne leve à grave, com acompanhamento médico próximo quando há indicação de isotretinoína oral.' },
+      { name: 'Dermatologia Clínica',
+        text: 'Diagnóstico e tratamento de doenças da pele, como dermatites, micoses, psoríase, alergias e lesões que não cicatrizam.' },
+      { name: 'Manchas e Melasma',
+        text: 'Investigação da causa de cada mancha e tratamento individualizado para deixar o tom da pele mais uniforme.' },
+      { name: 'Dermatologia Estética',
+        text: 'Procedimentos para rejuvenescimento e qualidade da pele, sempre indicados após avaliação médica.' },
+    ];
+
+    /* Dúvidas — TEXTO PROVISÓRIO */
+    const FAQ = [
+      { q: 'Em quais cidades o Dr. Moyses atende?',
+        a: () => `Ele atende em ${CLINICAS.length} clínicas: ${CLINICAS.map(c => c.cidade).join(', ').replace(/, ([^,]*)$/, ' e $1')}. Na seção "Onde atendo" você encontra o contato e a localização de cada uma.` },
+      { q: 'Como faço para agendar?',
+        a: 'Escolha a clínica mais perto de você na seção "Onde atendo" e fale com a recepção por telefone ou WhatsApp. Os dias de atendimento variam de cidade para cidade.' },
+      { q: 'Atende convênio?',
+        a: 'Isso depende de cada clínica. Confirme com a recepção da clínica escolhida na hora de agendar.' },
+      { q: 'Toda pinta precisa ser retirada?',
+        a: 'Não. Na consulta o Dr. Moyses examina cada pinta ou sinal e indica a retirada quando há necessidade médica ou por incômodo estético. Pintas que mudam de cor, forma ou tamanho devem ser avaliadas o quanto antes.' },
+      { q: 'O que levar na consulta?',
+        a: 'Documento com foto, exames anteriores (se tiver) e a lista dos medicamentos e produtos que você usa na pele.' },
+    ];
+
+    /* =========================================================
+       Helpers
+       ========================================================= */
+    const waLink = (num, c) => num.startsWith('http') ? num : `https://wa.me/${num}?text=${encodeURIComponent(
+      CONFIG.mensagem.replace('{clinica}', c.nome).replace('{cidade}', c.cidade))}`;
+    const mapsLink = (c) => c.maps || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.nome} ${c.cidade} BA`)}`;
+    const fmtTel = (t) => t.length === 11
+      ? `(${t.slice(0,2)}) ${t.slice(2,7)}-${t.slice(7)}`
+      : `(${t.slice(0,2)}) ${t.slice(2,6)}-${t.slice(6)}`;
+
+    document.querySelectorAll('[data-ig]').forEach((a) => (a.href = CONFIG.instagram));
+    const registro = [CONFIG.especialidade, CONFIG.crm, CONFIG.rqe].filter(Boolean).join(' • ');
+    document.querySelectorAll('[data-registro]').forEach((el) => (el.textContent = registro));
+    const cidades = [...new Set(CLINICAS.map((c) => c.cidade))];
+    document.querySelectorAll('[data-cidades-num]').forEach((el) => (el.textContent = `${cidades.length} cidades`));
+    document.querySelectorAll('[data-cidades-resumo]').forEach((el) => (el.textContent = `${cidades.length} cidades na Bahia`));
+
+    /* =========================================================
+       Onde atendo: chips + cards
+       ========================================================= */
+    const ICON = {
+      tel: '<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+      wa: '<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.7.22 1.35.19 1.86.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.35-.2-3.56.93.95-3.47-.22-.36a9.41 9.41 0 0 1-1.45-5.02c0-5.2 4.24-9.44 9.45-9.44a9.4 9.4 0 0 1 9.44 9.45c0 5.2-4.24 9.43-9.45 9.43M20.1 3.9A11.32 11.32 0 0 0 12.05.55C5.8.55.7 5.64.7 11.9c0 2 .52 3.95 1.52 5.67L.6 23.45l6.03-1.58a11.3 11.3 0 0 0 5.42 1.38c6.26 0 11.35-5.09 11.36-11.35 0-3.03-1.18-5.88-3.32-8.02"/></svg>',
+      pin: '<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    };
+    const btn = 'press inline-flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-3 text-[13px] font-semibold';
+
+    const clinicsEl = document.getElementById('clinics');
+    clinicsEl.innerHTML = CLINICAS.map((c, i) => {
+      const actions = [];
+      if (c.whatsapp) actions.push(`<a href="${waLink(c.whatsapp, c)}" target="_blank" rel="noopener" class="${btn} basis-full bg-teal text-ice hover:bg-petrol">${ICON.wa} WhatsApp</a>`);
+      if (c.telefone) actions.push(`<a href="tel:+55${c.telefone}" class="${btn} ${c.whatsapp ? 'border border-line text-ink hover:border-teal' : 'bg-teal text-ice hover:bg-petrol'}">${ICON.tel} Ligar</a>`);
+      actions.push(`<a href="${mapsLink(c)}" target="_blank" rel="noopener" class="${btn} border border-line text-ink hover:border-teal">${ICON.pin} Como chegar</a>`);
+      return `
+        <li data-cidade="${c.cidade}" class="reveal flex flex-col rounded-2xl border border-line bg-paper px-5 py-5 lg:px-6 lg:py-7" style="--d:${i % 3}">
+          <p class="text-[10.5px] font-semibold uppercase tracking-[.18em] text-aquaDk">${c.cidade} · BA</p>
+          <h3 class="mt-1 font-serif text-[21px] font-medium leading-tight text-ink">${c.nome}</h3>
+          <p class="mt-1.5 text-[12.5px] text-muted">${c.telefone ? fmtTel(c.telefone) : 'Contato pela localização'}</p>
+          <div class="mt-4 flex flex-wrap gap-2 lg:mt-auto lg:pt-5">${actions.join('')}</div>
+        </li>`;
+    }).join('');
+
+    const chipsEl = document.getElementById('city-chips');
+    const chip = 'chip press shrink-0 rounded-full border border-line bg-paper px-4 py-2 text-[12px] font-medium text-ink hover:border-teal';
+    chipsEl.innerHTML = [`<button type="button" class="${chip}" data-filter="" aria-pressed="true">Todas</button>`]
+      .concat(cidades.map((c) => `<button type="button" class="${chip}" data-filter="${c}" aria-pressed="false">${c}</button>`))
+      .join('');
+    chipsEl.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-filter]');
+      if (!b) return;
+      chipsEl.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      clinicsEl.querySelectorAll('li').forEach((li) => {
+        const show = !b.dataset.filter || li.dataset.cidade === b.dataset.filter;
+        li.style.display = show ? '' : 'none';
+        if (show) li.classList.add('is-in');
+      });
+    });
+
+    /* =========================================================
+       Especialidades
+       ========================================================= */
+    document.getElementById('procedures').innerHTML = PROCEDURES.map((p, i) => `
+      <li class="reveal rounded-2xl border border-line bg-paper px-5 py-5 lg:px-7 lg:py-8" style="--d:${i % 3}">
+        <h3 class="font-serif text-[21px] font-medium leading-tight text-ink">${p.name}</h3>
+        ${p.tag ? `<p class="mt-1 text-[10.5px] font-semibold uppercase tracking-[.14em] text-aquaDk">${p.tag}</p>` : ''}
+        <p class="mt-2 text-[13px] leading-relaxed text-muted">${p.text}</p>
+        <a href="#onde-atendo" class="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-aquaDk hover:text-teal">Agendar consulta</a>
+      </li>`).join('');
+
+    /* =========================================================
+       Dúvidas (acordeão, um aberto por vez)
+       ========================================================= */
+    const faqList = document.getElementById('faq');
+    faqList.innerHTML = FAQ.map((f, i) => `
+      <li class="acc-item border-b border-line" data-open="false">
+        <button type="button" id="faq-btn-${i}" aria-expanded="false" aria-controls="faq-${i}"
+                class="flex w-full items-center justify-between gap-4 py-5 text-left">
+          <span class="text-[14px] font-medium leading-snug text-ink lg:text-[17px]">${f.q}</span>
+          <svg class="acc-icon h-4 w-4 shrink-0 text-aquaDk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="acc-panel" id="faq-${i}" role="region" aria-labelledby="faq-btn-${i}">
+          <div><p class="pb-5 pr-8 text-[13px] leading-relaxed text-muted lg:text-[15px]">${typeof f.a === 'function' ? f.a() : f.a}</p></div>
+        </div>
+      </li>`).join('');
+
+    faqList.addEventListener('click', (e) => {
+      const b = e.target.closest('button[aria-expanded]');
+      if (!b) return;
+      const item = b.closest('.acc-item');
+      const willOpen = item.dataset.open !== 'true';
+      faqList.querySelectorAll('.acc-item').forEach((el) => {
+        el.dataset.open = 'false';
+        el.querySelector('button').setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) { item.dataset.open = 'true'; b.setAttribute('aria-expanded', 'true'); }
+    });
+
+    /* =========================================================
+       Fade-up ao entrar na tela
+       ========================================================= */
+    function startReveal() {
+      const els = [...document.querySelectorAll('.reveal')];
+      if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+      els.forEach((el) => io.observe(el));
+      const revealVisible = () => els.forEach((el) => {
+        if (!el.classList.contains('is-in') && el.getBoundingClientRect().top < window.innerHeight) { el.classList.add('is-in'); io.unobserve(el); }
+      });
+      setTimeout(revealVisible, 250);
+      setTimeout(revealVisible, 1200);
+    }
+    /* =========================================================
+       Abertura com a logo
+       ========================================================= */
+    function runIntro(done) {
+      const root = document.documentElement;
+      const overlay = document.getElementById('intro');
+      const img = document.getElementById('intro-logo');
+      const target = document.querySelector('.hero-logo');
+      let finished = false;
+      const finish = () => {
+        if (finished) return; finished = true;
+        target.classList.add('is-in');
+        root.classList.remove('intro');
+        overlay.remove();
+        img.remove();
+        done();
+      };
+      if (!root.classList.contains('intro') || !overlay || !target || !img.animate) { finish(); return; }
+
+      window.scrollTo(0, 0);
+      setTimeout(finish, 5000); // rede de segurança
+
+      const ratio = (img.naturalHeight / img.naturalWidth) || (411 / 900);
+      const startW = Math.min(window.innerWidth * 0.66, 300);
+      const start = { w: startW, x: (window.innerWidth - startW) / 2, y: (window.innerHeight - startW * ratio) / 2 };
+      Object.assign(img.style, { width: start.w + 'px', left: start.x + 'px', top: start.y + 'px' });
+
+      // 1) logo aparece no centro
+      img.animate(
+        [{ opacity: 0, transform: 'translateY(10px) scale(.96)' }, { opacity: 1, transform: 'none' }],
+        { duration: 700, easing: 'cubic-bezier(.22,.61,.36,1)', fill: 'forwards' }
+      );
+
+      // 2) depois de um instante, encolhe e vai para o lugar da logo do topo
+      setTimeout(() => {
+        target.classList.add('is-in'); // posição final da logo real (ainda invisível)
+        const t = target.getBoundingClientRect();
+        const move = img.animate(
+          [
+            { left: start.x + 'px', top: start.y + 'px', width: start.w + 'px', opacity: 1 },
+            { left: t.left + 'px', top: t.top + 'px', width: t.width + 'px', opacity: .95 },
+          ],
+          { duration: 950, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' }
+        );
+        // o fundo azul some enquanto a logo viaja, revelando a página
+        overlay.animate(
+          [{ opacity: 1 }, { opacity: 0 }],
+          { duration: 700, delay: 300, easing: 'ease-out', fill: 'forwards' }
+        );
+        img.style.opacity = '';
+        move.onfinish = () => {
+          // troca a logo da abertura pela logo real (mesma posição)
+          finish();
+        };
+      }, 1300);
+    }
+
+    const boot = () => runIntro(startReveal);
+    if (document.readyState === 'complete') boot();
+    else window.addEventListener('load', boot);
+  </script>
+</body>
+</html>
